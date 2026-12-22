@@ -84,7 +84,19 @@
 
 <main id="main">
 
-<div class="ok-box"><strong>Why this happens:</strong> FreeCoffee is a <strong>demo app that isn't signed with a paid Apple certificate</strong> ($99/yr). macOS shows the same warning for <em>every</em> unsigned app — it does <strong>not</strong> mean the app has a virus. The app never reads your screen, files, or keystrokes, and the Homebrew install below skips these dialogs entirely.</div>
+<div class="ok-box"><strong>Why this happens:</strong> FreeCoffee is a <strong>demo app that isn't signed with a paid Apple certificate</strong> ($99/yr). macOS shows the same warning for <em>every</em> unsigned app — it does <strong>not</strong> mean the app has a virus. The app never reads your screen, files, or keystrokes. Two routes skip the dialogs: the guided installer below, and the Homebrew cask.</div>
+
+<h2>Fastest path — guided installer (verifies the download, then installs)</h2>
+<div class="step">
+  <ol>
+    <li>Open <strong>Terminal</strong> (Applications → Utilities → Terminal).</li>
+    <li>Paste these two lines and press Return:</li>
+  </ol>
+  <pre><code>curl -fsSL https://freecoffee.tech/freecoffee-install.sh -o ~/Downloads/freecoffee-install.sh
+zsh ~/Downloads/freecoffee-install.sh</code></pre>
+  <p>The script prints exactly what it will do and asks you to type <code>I understand</code> before it downloads anything. It then checks the DMG against the published SHA-256, confirms the app bundle is the signed v1.2.4 build, copies only FreeCoffee.app into Applications, and removes the quarantine flag from that one app. It refuses to overwrite an existing copy, and it never touches anything else on the Mac.</p>
+  <p>Prefer to do it by hand? Methods 1-3 below are the same thing step by step.</p>
+</div>
 
 <h2>Method 1 — Right-click → Open (easiest)</h2>
 <div class="step">
@@ -175,8 +187,10 @@ brew install --cask ayodhyamohanthy/freecoffee/freecoffee</code></pre>
     <li>Run: <code>xattr -dr com.apple.quarantine /Applications/FreeCoffee.app</code> then open the app again.</li>
     <li>If it still fails, re-download the DMG (the file may be truncated) and repeat Method 1.</li>
   </ol>
-  <p>Verify your download: the DMG should be <strong>≈480 KB</strong> (v1.2.4, universal arm64+x86_64 —
-    exact bytes vary per build; if yours is under 100 KB the download was truncated, re-download).</p>
+  <p>Verify your download: the v1.2.4 DMG is <strong>476,817 bytes</strong> (universal arm64+x86_64).
+    Its SHA-256 is <code>c85a07b444603a4a7851c1d0b0b6f94de28548c7037be4b8a77e89cf7fb820b7</code>.
+    Check it with <code>shasum -a 256 ~/Downloads/FreeCoffee.dmg</code>. If the hash differs or the file is under 100 KB,
+    the download was truncated or replaced: delete it and download again rather than opening it.</p>
 </details>
 <details>
   <summary>"FreeCoffee will damage your computer" (macOS 26 / Sequoia-era wording).</summary>

@@ -588,7 +588,7 @@
      backend reports and never computes, caches, or fakes an amount.
      It never touches state.history, balances, or the payout simulator.
      ------------------------------------------------------------------ */
-  var REAL_EARN_NOTE = 'settles server-side via the platform backend — separate from the simulated ledger';
+  var REAL_EARN_NOTE = 'accrues on the platform backend and is not withdrawable yet — payouts are not open, and this panel is separate from the simulated ledger';
   var REAL_EARN_INTERVAL_MS = 60000;
 
   function initRealEarnings() {
