@@ -133,7 +133,7 @@
           <p class="panel-big" style="margin:6px 0 2px"><span id="marketCpm">$6.00</span><span class="per">CPM top bid</span></p>
           <p class="footnote" id="marketNote">Illustrative $6 CPM from fictional demo sponsors. No live market observation or earnings guarantee.</p>
           <p class="footnote">The rule competitors bury: their market price moves hourly with a floor and a
-            per-hour cap — ours is simpler to verify because the auction is the price. Highest bid wins the
+            per-hour cap — ours is simpler to verify because the auction is the price. The highest funded bid wins the
             minute, every minute, and the winning bid is printed on your ledger row.</p>
         </div>
       </section>
@@ -357,7 +357,7 @@
     function paint(cpm, live) {
       el.textContent = '$' + Number(cpm).toFixed(2);
       if (note) note.textContent = live
-        ? 'Live top bid from your connected feed — highest CPM wins the minute, recalculated on every fetch.'
+        ? 'Live top bid from your connected feed — the highest funded CPM wins the block, recalculated on every fetch.'
         : 'Illustrative $6 CPM from fictional demo sponsors. No live market observation or earnings guarantee.';
     }
     var floor = 6.0, fellBack = true;
