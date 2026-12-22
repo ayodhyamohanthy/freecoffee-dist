@@ -147,7 +147,7 @@
           <div class="balcell">
             <p class="balcap">Time served</p>
             <p class="balnum" id="campHours">0 h</p>
-            <p class="balfoot" id="campMinutes">0 verified minutes</p>
+            <p class="balfoot" id="campMinutes">0 reported minutes</p>
           </div>
           <div class="balcell">
             <p class="balcap">Devices reached</p>
@@ -181,7 +181,7 @@
             </span>
             <p class="empty-title">No campaigns yet</p>
             <p class="empty-sub">Create your first campaign to reach Mac status area inventory — minute-long
-              verified placements on real Macs, the highest funded CPM wins the block.
+              reported placements on real Macs, the highest funded CPM wins the block.
               First 10 advertisers: $0 to start under the
               <a href="advertisers.html#launchOffer">launch offer</a>.</p>
             <a class="btn btn-primary" href="advertisers.html#contract">Create campaign →</a>
@@ -416,7 +416,7 @@
     el = $('campActive'); if (el) el.textContent = String(d.served || 0);
     el = $('campSpend'); if (el) el.textContent = money(t.spend);
     el = $('campHours'); if (el) el.textContent = hours(t.hours);
-    el = $('campMinutes'); if (el) el.textContent = (t.impressions || 0) + ' verified minutes';
+    el = $('campMinutes'); if (el) el.textContent = (t.impressions || 0) + ' reported minutes';
     el = $('campDevices'); if (el) el.textContent = String(t.devices || 0);
     var list = $('campList');
     if (!list) return;
@@ -432,7 +432,7 @@
     var note = $('campStatsNote');
     if (note && (rows.length || d.served)) {
       note.textContent = 'Live from your connected backend — aggregate counts only, public and ' +
-        'token-free. Time is verified minutes actually served, devices are distinct installs reached, ' +
+        'token-free. Time is minutes reported as served, devices are distinct installs reached, ' +
         'and surfaces/regions are reported by each device (we never geo-locate an IP). Zero means zero.';
     }
   }).catch(function () { finishFail(); /* zeros stay, note explains */ });
