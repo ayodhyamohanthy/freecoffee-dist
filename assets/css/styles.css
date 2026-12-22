@@ -1,6 +1,6 @@
 /* ==========================================================================
    FreeCoffee — shared design system
-   Promova midnight-magazine reskin (see DESIGN.md): black canvas, white type,
+   Midnight-magazine reskin: black canvas, white type,
    one highlighter-yellow accent for the primary CTA + icon highlights only.
    No external fonts (webface-first stacks, system fallback), no frameworks,
    no build step, no CDNs.
@@ -993,7 +993,7 @@ a.sp-row:hover .sp-name { color: #ffffff; }
 
 /* ==========================================================================
    PAPER INSERTS ON BLACK — app-shell pages (body.theme-light).
-   Promova keeps ONE canvas (#000) everywhere: these pages use the same black
+   ONE canvas (#000) everywhere: these pages use the same black
    chrome as the dark shell, and their content cards are white paper inserts
    (see the PAPER-INSERT SCOPE section). This block only re-points the few
    values that must differ; everything else inherits the midnight system.
@@ -1545,7 +1545,7 @@ body.theme-light .codeblock { background: #0b0b0b; border-color: var(--line); }
 @media(max-width:720px){.fc-announce{flex-direction:column;gap:2px}.fc-nav{height:68px}.fc-menu{display:block;min-height:48px;background:none;border:0;font-weight:700}.fc-nav nav{display:none;position:absolute;inset:68px 0 auto;background:#000000;color:#ffffff;padding:30px 24px;flex-direction:column;align-items:stretch}.fc-nav.open nav{display:flex}.fc-nav nav a{min-height:48px;display:flex;align-items:center}.fc-hero,.fc-agent{grid-template-columns:1fr;padding:70px 22px;gap:40px}.fc-public h1{font-size:52px}.fc-public h2{font-size:42px}.fc-photo img{height:480px}.fc-split,.fc-photochapter{grid-template-columns:1fr;padding:90px 22px;gap:48px}.fc-photochapter{min-height:740px}.fc-photochapter>div{grid-column:1;padding:22px}.fc-proof,.fc-flow,.fc-faq,.fc-final,.fc-placement{padding:90px 22px}.fc-proof>div,.fc-three{grid-template-columns:1fr}.fc-trust{gap:12px;flex-wrap:wrap}.fc-adhero{grid-template-columns:1fr}.fc-agentpanel{padding:24px}.fc-footer nav{display:grid;grid-template-columns:1fr 1fr}}
 
 /* ==========================================================================
-   PROMOVA RESKIN — public editorial shell (.fc-public).
+   EDITORIAL RESKIN — public editorial shell (.fc-public).
    Paint-only overrides over the base layout above: black canvas everywhere,
    white paper inserts, one yellow primary CTA per page. Layout, copy, IDs
    and JS hooks are untouched.
