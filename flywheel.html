@@ -117,7 +117,7 @@
           <h1>The flywheel</h1>
           <p class="dash-sub">Growth here is not a funnel you refill — it is a loop you turn.
             Every platform you are already on carries <strong>your</strong> attributed link, the
-            backend verifies the minutes, and that same verification is the proof advertisers buy.
+            backend records the minutes each surface reports, and that record is what advertisers are shown.
             <strong>Nothing here is a projection:</strong> each stage below says whether it is live
             today or still waiting on the platform backend.</p>
         </div>
@@ -168,7 +168,7 @@
         <p class="section-sub" style="margin-bottom:0">One code, one link, ten artifacts. The code is
           generated in this browser and is deliberately <strong>not</strong> your device id — the
           device id is the only identifier the platform holds and
-          <code>GET /earnings/{deviceId}</code> is public, so a share link must never carry it.</p>
+          <code>GET /earnings/{deviceId}</code> needs that device's own credential, so a share link must never carry it.</p>
 
         <p class="footnote" id="refInbound" hidden style="margin-top:12px"></p>
 
@@ -289,11 +289,11 @@
         <section class="card" aria-label="AI agent">
           <div class="plat-head">
             <h3>AI agent (MCP)</h3>
-            <span class="pill pill-ok">attributed</span>
+            <span class="pill pill-gold">read-only</span>
           </div>
-          <p class="footnote" style="margin-top:6px">Hand the URL to an agent and it can read the
-            ledger, publish a validated campaign, or check delivery from the tool manifest. Same
-            attribution rules as a human visit.</p>
+          <p class="footnote" style="margin-top:6px">Hand the URL to an agent and it can read the live price, list
+            the slot grid and preview a creative against the limits. It cannot publish, bid, fund or read a
+            ledger: the tool manifest is read-only today, and an agent visit carries no referral attribution yet.</p>
           <div class="plat-art">
             <input class="input" type="text" id="artAgent" readonly aria-label="Attributed agents link"
                    value="https://freecoffee.tech/agents.html">
@@ -414,7 +414,7 @@
                 <td><code>applyReferralCredit()</code> — never out of the referred user's 70% base</td>
               </tr>
               <tr>
-                <th scope="row">Per-platform attribution (mac, pwa, agent…)</th>
+                <th scope="row">Per-platform attribution (web, pwa…)</th>
                 <td><span class="pill pill-ok">Live</span> on every report</td>
                 <td><code>/track</code> → <code>platform</code>, rolled up in <code>aggregateStats()</code></td>
               </tr>
